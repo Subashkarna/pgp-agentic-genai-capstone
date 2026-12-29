@@ -1,1 +1,0 @@
-# pgp-agentic-genai-capstone

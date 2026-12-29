@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI Demo Application</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 40px auto;
+            max-width: 700px;
+            padding: 0 16%;
+        }
+        input[type="text"]{
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            box-sizing: border-box;
+
+            display: block;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+        }
+        .box {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            margin-bottom: 20px;
+        }
+        .answer {
+            white-space: pre-wrap;
+            background-color: #f9f9f9;
+            padding: 12px;
+            border-left: 4px solid #007BFF;
+            border-radius: 6px;
+            margin-top: 10px;
+
+        }
+    </style>
+</head>
+<body>
+    <h1>Document Analysis</h1>
+
+    {% if error %}
+        <p class="error">Error: {{ error }}</p>
+    {% endif %}
+
+    <!--Step-1: Upload the document -->
+    <div class="box">
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".pdf,.docx,.txt,.md,.csv" required>
+            <button type="submit">Upload</button>
+        </form>
+        <p>Supported formats: PDF, DOCX, TXT, MD, CSV</p>
+        {% if filename %}
+            <p>Uploaded file: <b>{{ filename }}</b>{% if chunks %} ({{ chunks }} chunks){% endif %}</p>
+        {% endif %}
+    </div>
+
+    <!--Step-2: Ask a question about the document(after upload) -->
+    <div class="box">
+        <h3>Ask a question about the uploaded document</h3>
+        <form action="/ask" method="post">
+            <input type="hidden" name="doc_id" value="{{ doc_id }}">
+            <label for="question">Ask a question about the document:</label>
+            <input type="text" id="question" name="question" placeholder="Enter your question here..." required>
+            <button type="submit">Ask</button>
+        </form>
+        
+        {% if answer %}
+            <p><b>Question:</b> {{ question }}</p>
+            <div class="answer">{{ answer }}</div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

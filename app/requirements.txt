@@ -1,0 +1,11 @@
+flask
+gunicorn
+python-dotenv
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-google-genai
+langgraph
+faiss-cpu
+pypdf
+docx2txt
